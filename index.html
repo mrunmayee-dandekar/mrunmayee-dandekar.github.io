@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>喫茶 BETON — Coffee. Raw. Real.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200;12..96,400;12..96,600;12..96,700;12..96,800&family=Epilogue:ital,wght@0,100;0,400;0,500;0,700;1,400;1,700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── TOKENS ───────────────────────────────────────────── */
+    :root {
+      --cream:   #F2EDE3;
+      --cream-dark: #E8E1D4;
+      --ink:     #0D0D0D;
+      --red:     #E8001A;
+      --red-glow:#FF1A34;
+      --border:  2px solid var(--ink);
+      --border-heavy: 4px solid var(--ink);
+      --font-display: 'Bricolage Grotesque', sans-serif;
+      --font-body:    'Epilogue', sans-serif;
+    }
+
+    /* ── RESET ────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.5;
+      overflow-x: hidden;
+      cursor: crosshair;
+    }
+
+    /* ── NOISE TEXTURE OVERLAY ────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.5;
+    }
+
+    /* ── NAV ──────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(16px, 4vw, 48px);
+      height: 56px;
+      background: var(--cream);
+      border-bottom: var(--border-heavy);
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(14px, 2vw, 18px);
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-logo span {
+      color: var(--red);
+      font-size: 1.2em;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: clamp(16px, 3vw, 40px);
+    }
+
+    .nav-links a {
+      font-family: var(--font-body);
+      font-size: clamp(11px, 1.1vw, 13px);
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--ink);
+      transition: color 0.15s;
+    }
+
+    .nav-links a:hover { color: var(--red); }
+
+    .nav-tag {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-style: italic;
+      letter-spacing: 0.05em;
+      opacity: 0.5;
+    }
+
+    @media (max-width: 640px) {
+      .nav-tag { display: none; }
+      .nav-links { gap: 14px; }
+      .nav-links a { font-size: 11px; letter-spacing: 0.06em; }
+    }
+
+    @media (max-width: 360px) {
+      .nav-links li:last-child { display: none; }
+    }
+
+    /* ── HERO ─────────────────────────────────────────────── */
+    .hero {
+      margin-top: 56px;
+      min-height: calc(100svh - 56px);
+      display: grid;
+      grid-template-columns: 1fr;
+      border-bottom: var(--border-heavy);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: inherit;
+    }
+
+    .hero-left {
+      padding: clamp(32px, 6vw, 80px) clamp(24px, 5vw, 64px);
+      border-right: var(--border-heavy);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .hero-kana {
+      font-family: var(--font-display);
+      font-size: clamp(44px, 11vw, 200px);
+      font-weight: 800;
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+      writing-mode: horizontal-tb;
+      color: var(--ink);
+      animation: fade-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .hero-kana .red { color: var(--red); }
+
+    .hero-sub {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .hero-sub p {
+      font-family: var(--font-body);
+      font-size: clamp(13px, 1.4vw, 16px);
+      font-style: italic;
+      opacity: 0.6;
+      max-width: 380px;
+      animation: fade-up 0.9s 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-display);
+      font-size: clamp(13px, 1.2vw, 15px);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--cream);
+      background: var(--ink);
+      padding: 14px 28px;
+      border: var(--border-heavy);
+      width: fit-content;
+      transition: background 0.15s, color 0.15s;
+      animation: fade-up 0.9s 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .hero-cta:hover {
+      background: var(--red);
+      border-color: var(--red);
+    }
+
+    .hero-cta-arrow { font-size: 1.2em; }
+
+    .hero-right {
+      position: relative;
+      background: var(--ink);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Brutalist geometric coffee art */
+    .hero-art {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .circle-outer {
+      width: clamp(130px, 40vw, 400px);
+      height: clamp(130px, 40vw, 400px);
+      border-radius: 50%;
+      border: 4px solid var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      animation: slow-spin 20s linear infinite;
+    }
+
+    .circle-inner {
+      width: 60%;
+      height: 60%;
+      border-radius: 50%;
+      background: var(--red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: slow-spin 10s linear infinite reverse;
+    }
+
+    .circle-glyph {
+      font-family: var(--font-display);
+      font-size: clamp(18px, 5vw, 56px);
+      font-weight: 800;
+      color: var(--cream);
+      animation: slow-spin 10s linear infinite;
+    }
+
+    .circle-tick {
+      position: absolute;
+      width: 12px;
+      height: 3px;
+      background: var(--cream);
+      top: 50%;
+      right: -6px;
+      transform: translateY(-50%);
+    }
+
+    .hero-ticker {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 36px;
+      border-top: 2px solid rgba(242,237,227,0.15);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .ticker-track {
+      display: flex;
+      gap: 0;
+      animation: ticker 18s linear infinite;
+      white-space: nowrap;
+    }
+
+    .ticker-item {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(242,237,227,0.45);
+      padding: 0 24px;
+    }
+
+    .ticker-sep {
+      color: var(--red);
+      opacity: 0.8;
+    }
+
+    .hero-stamp {
+      position: absolute;
+      top: clamp(16px, 3vw, 32px);
+      right: clamp(16px, 3vw, 32px);
+      width: clamp(60px, 8vw, 90px);
+      height: clamp(60px, 8vw, 90px);
+      border: 3px solid var(--red);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: rotate(-15deg);
+    }
+
+    .hero-stamp-text {
+      font-family: var(--font-body);
+      font-size: clamp(7px, 0.9vw, 10px);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--red);
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    @media (max-width: 768px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto;
+      }
+      .hero-left { border-right: none; border-bottom: var(--border-heavy); }
+      .hero-right { min-height: 260px; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-left {
+        padding: 28px 20px;
+        gap: 28px;
+      }
+      .hero-sub p { font-size: 13px; }
+      .hero-cta { font-size: 12px; padding: 12px 20px; }
+    }
+
+    /* ── MARQUEE BAND ─────────────────────────────────────── */
+    .marquee-band {
+      border-bottom: var(--border-heavy);
+      background: var(--red);
+      height: 44px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .marquee-track {
+      display: flex;
+      animation: ticker 12s linear infinite;
+      white-space: nowrap;
+    }
+
+    .marquee-item {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--cream);
+      padding: 0 20px;
+    }
+
+    .marquee-dot {
+      color: var(--ink);
+      margin: 0 4px;
+      opacity: 0.6;
+    }
+
+    /* ── MENU ─────────────────────────────────────────────── */
+    .menu {
+      border-bottom: var(--border-heavy);
+    }
+
+    .section-header {
+      padding: clamp(24px, 4vw, 48px) clamp(24px, 5vw, 64px);
+      border-bottom: var(--border);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(11px, 1.1vw, 13px);
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .section-jp {
+      font-family: var(--font-display);
+      font-size: clamp(11px, 1.1vw, 13px);
+      opacity: 0.65;
+      letter-spacing: 0.1em;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    @media (max-width: 900px) {
+      .menu-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 560px) {
+      .menu-grid { grid-template-columns: 1fr; }
+    }
+
+    .menu-item {
+      padding: clamp(20px, 4vw, 48px) clamp(16px, 3.5vw, 40px);
+      border-right: var(--border);
+      border-bottom: var(--border);
+      position: relative;
+      overflow: hidden;
+      transition: background 0.2s;
+    }
+
+    .menu-item:hover { background: var(--cream-dark); }
+
+    .menu-item:nth-child(3n) { border-right: none; }
+
+    @media (max-width: 900px) {
+      .menu-item:nth-child(3n) { border-right: var(--border); }
+      .menu-item:nth-child(2n) { border-right: none; }
+    }
+
+    @media (max-width: 560px) {
+      .menu-item { border-right: none; }
+      .menu-item:nth-child(2n) { border-right: none; }
+    }
+
+    .menu-num {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      opacity: 0.35;
+      margin-bottom: 16px;
+    }
+
+    .menu-name {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 5vw, 52px);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+    }
+
+    .menu-name-jp {
+      font-family: var(--font-body);
+      font-size: clamp(12px, 1.2vw, 14px);
+      opacity: 0.65;
+      letter-spacing: 0.05em;
+      margin-bottom: 16px;
+      font-style: italic;
+    }
+
+    .menu-desc {
+      font-family: var(--font-body);
+      font-size: clamp(12px, 1.1vw, 13px);
+      line-height: 1.6;
+      opacity: 0.65;
+      max-width: 240px;
+      margin-bottom: 24px;
+    }
+
+    .menu-footer {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .menu-price {
+      font-family: var(--font-display);
+      font-size: clamp(20px, 2.5vw, 30px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .menu-stamp {
+      display: inline-block;
+      border: 2.5px solid var(--ink);
+      padding: 3px 10px;
+      font-family: var(--font-body);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      transform: rotate(-2deg);
+      opacity: 0.5;
+    }
+
+    .menu-item.featured .menu-name { color: var(--red); }
+    .menu-item.featured .menu-stamp {
+      border-color: var(--red);
+      color: var(--red);
+      opacity: 0.8;
+    }
+
+    .menu-corner-glyph {
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      font-family: var(--font-display);
+      font-size: clamp(40px, 6vw, 80px);
+      font-weight: 800;
+      opacity: 0.18;
+      pointer-events: none;
+      line-height: 1;
+    }
+
+    /* ── ABOUT ────────────────────────────────────────────── */
+    .about {
+      border-bottom: var(--border-heavy);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    @media (max-width: 768px) {
+      .about { grid-template-columns: 1fr; }
+    }
+
+    .about-left {
+      padding: clamp(32px, 7vw, 96px) clamp(20px, 5vw, 64px);
+      border-right: var(--border-heavy);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    @media (max-width: 768px) {
+      .about-left { border-right: none; border-bottom: var(--border-heavy); }
+    }
+
+    .about-headline {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 7vw, 110px);
+      font-weight: 800;
+      line-height: 0.92;
+      letter-spacing: -0.04em;
+    }
+
+    .about-headline em {
+      font-style: italic;
+      font-weight: 200;
+      color: var(--red);
+    }
+
+    .about-body {
+      font-family: var(--font-body);
+      font-size: clamp(14px, 1.4vw, 17px);
+      line-height: 1.75;
+      opacity: 0.7;
+      max-width: 460px;
+    }
+
+    .about-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      display: inline-block;
+      border: 2px solid var(--ink);
+      padding: 5px 14px;
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .tag.red { border-color: var(--red); color: var(--red); }
+
+    .about-right {
+      padding: clamp(32px, 7vw, 96px) clamp(20px, 5vw, 64px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 40px;
+    }
+
+    .about-stat-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border: var(--border);
+    }
+
+    .about-stat {
+      padding: 28px 24px;
+      border-right: var(--border);
+      border-bottom: var(--border);
+    }
+
+    .about-stat:nth-child(even) { border-right: none; }
+    .about-stat:nth-child(n+3) { border-bottom: none; }
+
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 5vw, 64px);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .stat-num span { color: var(--red); }
+
+    .stat-label {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      opacity: 0.45;
+    }
+
+    .about-manifesto {
+      font-family: var(--font-display);
+      font-size: clamp(16px, 2vw, 22px);
+      font-weight: 600;
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+    }
+
+    .about-manifesto strong { color: var(--red); font-weight: 800; }
+
+    /* ── LOCATION ─────────────────────────────────────────── */
+    .location {
+      border-bottom: var(--border-heavy);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    @media (max-width: 768px) {
+      .location { grid-template-columns: 1fr; }
+    }
+
+    .location-map {
+      background: var(--ink);
+      min-height: 320px;
+      border-right: var(--border-heavy);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (max-width: 768px) {
+      .location-map { border-right: none; border-bottom: var(--border-heavy); min-height: 240px; }
+    }
+
+    /* SVG Map Art */
+    .map-art {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      inset: 0;
+      opacity: 0.2;
+    }
+
+    .map-pin {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pin-dot {
+      width: 20px;
+      height: 20px;
+      background: var(--red);
+      border-radius: 50%;
+      box-shadow: 0 0 0 6px rgba(232,0,26,0.25), 0 0 20px rgba(232,0,26,0.5);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    .pin-label {
+      font-family: var(--font-display);
+      font-size: clamp(20px, 3vw, 32px);
+      font-weight: 800;
+      color: var(--cream);
+      letter-spacing: -0.02em;
+    }
+
+    .pin-jp {
+      font-family: var(--font-body);
+      font-size: 12px;
+      color: rgba(242,237,227,0.7);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .location-info {
+      padding: clamp(32px, 6vw, 72px) clamp(20px, 5vw, 64px);
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      justify-content: center;
+    }
+
+    .info-block {}
+
+    .info-label {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      opacity: 0.4;
+      margin-bottom: 8px;
+    }
+
+    .info-value {
+      font-family: var(--font-display);
+      font-size: clamp(16px, 2.5vw, 28px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+
+    .hours-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border: var(--border);
+      margin-top: 8px;
+    }
+
+    .hours-row {
+      display: contents;
+    }
+
+    .hours-day, .hours-time {
+      padding: 10px 14px;
+      font-family: var(--font-body);
+      font-size: clamp(12px, 1.2vw, 14px);
+      border-bottom: var(--border);
+    }
+
+    .hours-day { font-weight: 500; opacity: 0.55; border-right: var(--border); }
+
+    .hours-time { font-weight: 700; letter-spacing: -0.01em; }
+
+    .hours-row:last-child .hours-day,
+    .hours-row:last-child .hours-time { border-bottom: none; }
+
+    .closed { color: var(--red); }
+
+    /* ── FOOTER ───────────────────────────────────────────── */
+    footer {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      border-bottom: var(--border-heavy);
+    }
+
+    @media (max-width: 640px) {
+      footer { grid-template-columns: 1fr; }
+    }
+
+    .footer-cell {
+      padding: clamp(28px, 4vw, 48px) clamp(20px, 3.5vw, 40px);
+      border-right: var(--border);
+    }
+
+    .footer-cell:last-child { border-right: none; }
+
+    @media (max-width: 640px) {
+      .footer-cell { border-right: none; border-bottom: var(--border); }
+      .footer-cell:last-child { border-bottom: none; }
+    }
+
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: clamp(20px, 3vw, 32px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .footer-logo span { color: var(--red); }
+
+    .footer-tagline {
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-style: italic;
+      opacity: 0.45;
+    }
+
+    .footer-heading {
+      font-family: var(--font-body);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      opacity: 0.4;
+      margin-bottom: 16px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      font-family: var(--font-display);
+      font-size: clamp(14px, 1.5vw, 17px);
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+      transition: color 0.15s;
+    }
+
+    .footer-links a:hover { color: var(--red); }
+
+    .footer-copy {
+      background: var(--ink);
+      padding: 14px clamp(20px, 4vw, 64px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .footer-copy p, .footer-copy a {
+      font-family: var(--font-body);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: rgba(242,237,227,0.4);
+      text-decoration: none;
+    }
+
+    /* ── ANIMATIONS ───────────────────────────────────────── */
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slow-spin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 4px rgba(232,0,26,0.2), 0 0 16px rgba(232,0,26,0.4); }
+      50%       { box-shadow: 0 0 0 10px rgba(232,0,26,0.08), 0 0 32px rgba(232,0,26,0.6); }
+    }
+
+    /* ── SCROLL REVEAL ────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#"><span>喫茶</span> BETON</a>
+    <ul class="nav-links">
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#visit">Visit</a></li>
+    </ul>
+    <span class="nav-tag">Open today · 8am–8pm</span>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <div>
+          <h1 class="hero-kana">
+            COFFEE<br><span class="red">AS</span><br>STRUCTURE
+          </h1>
+        </div>
+        <div class="hero-sub">
+          <p>A brutalist cafe born from concrete, silence, and single-origin obsession. No music. Just espresso and architecture.</p>
+          <a class="hero-cta" href="#menu">
+            View Menu <span class="hero-cta-arrow">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="hero-art">
+          <div class="circle-outer">
+            <div class="circle-inner">
+              <span class="circle-glyph">珈</span>
+            </div>
+            <div class="circle-tick"></div>
+          </div>
+
+          <div class="hero-ticker">
+            <div class="ticker-track">
+              <span class="ticker-item">Espresso <span class="ticker-sep">×</span></span>
+              <span class="ticker-item">Aeropress <span class="ticker-sep">×</span></span>
+              <span class="ticker-item">Cold Brew <span class="ticker-sep">×</span></span>
+              <span class="ticker-item">Single Origin <span class="ticker-sep">×</span></span>
+              <span class="ticker-item">Matcha <span class="ticker-sep">×</span></span>
+              <span class="ticker-item">Pour Over <span class="ticker-sep">×</span></span>
+              <!-- duplicate for seamless loop -->
+              <span class="ticker-item">Espresso <span class="ticker-sep">×</span></span>
+              <span class="ticker-item">Aeropress <span class="ticker-sep">×</span></span>
+              <span class="ticker-item">Cold Brew <span class="ticker-sep">×</span></span>
+              <span class="ticker-item">Single Origin <span class="ticker-sep">×</span></span>
+              <span class="ticker-item">Matcha <span class="ticker-sep">×</span></span>
+              <span class="ticker-item">Pour Over <span class="ticker-sep">×</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-stamp">
+          <div class="hero-stamp-text">EST.<br>2019<br>東京</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-band" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="marquee-item">喫茶 BETON <span class="marquee-dot">■</span></span>
+      <span class="marquee-item">Single Origin <span class="marquee-dot">■</span></span>
+      <span class="marquee-item">Raw. Honest. Brewed. <span class="marquee-dot">■</span></span>
+      <span class="marquee-item">コーヒーと建築 <span class="marquee-dot">■</span></span>
+      <span class="marquee-item">Specialty Coffee <span class="marquee-dot">■</span></span>
+      <span class="marquee-item">Tokyo Standard <span class="marquee-dot">■</span></span>
+      <!-- dup -->
+      <span class="marquee-item">喫茶 BETON <span class="marquee-dot">■</span></span>
+      <span class="marquee-item">Single Origin <span class="marquee-dot">■</span></span>
+      <span class="marquee-item">Raw. Honest. Brewed. <span class="marquee-dot">■</span></span>
+      <span class="marquee-item">コーヒーと建築 <span class="marquee-dot">■</span></span>
+      <span class="marquee-item">Specialty Coffee <span class="marquee-dot">■</span></span>
+      <span class="marquee-item">Tokyo Standard <span class="marquee-dot">■</span></span>
+    </div>
+  </div>
+
+  <!-- MENU -->
+  <section class="menu reveal" id="menu">
+    <div class="section-header">
+      <span class="section-title">Menu / メニュー</span>
+      <span class="section-jp">Seasonal · Single Origin · Honest Prices</span>
+    </div>
+
+    <div class="menu-grid">
+
+      <div class="menu-item featured">
+        <div class="menu-corner-glyph">珈</div>
+        <p class="menu-num">— 01</p>
+        <h3 class="menu-name">DOUBLE<br>ESPRESSO</h3>
+        <p class="menu-name-jp">ダブルエスプレッソ</p>
+        <p class="menu-desc">Two shots of our rotating single-origin. Stripped bare. No milk. No apology.</p>
+        <div class="menu-footer">
+          <span class="menu-price">¥480</span>
+          <span class="menu-stamp">Signature</span>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-corner-glyph">琲</div>
+        <p class="menu-num">— 02</p>
+        <h3 class="menu-name">FLAT<br>WHITE</h3>
+        <p class="menu-name-jp">フラットホワイト</p>
+        <p class="menu-desc">Microfoam poured tight. Ratio-obsessive. Oat or whole milk.</p>
+        <div class="menu-footer">
+          <span class="menu-price">¥620</span>
+          <span class="menu-stamp">Daily</span>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-corner-glyph">氷</div>
+        <p class="menu-num">— 03</p>
+        <h3 class="menu-name">COLD<br>BREW</h3>
+        <p class="menu-name-jp">コールドブリュー</p>
+        <p class="menu-desc">18-hour steep. Ethiopian Yirgacheffe. Served over a single large cube.</p>
+        <div class="menu-footer">
+          <span class="menu-price">¥700</span>
+          <span class="menu-stamp">Slow</span>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-corner-glyph">抹</div>
+        <p class="menu-num">— 04</p>
+        <h3 class="menu-name">MATCHA<br>LATTE</h3>
+        <p class="menu-name-jp">抹茶ラテ</p>
+        <p class="menu-desc">Ceremonial grade from Uji. Steamed oat. No sweetener added by default.</p>
+        <div class="menu-footer">
+          <span class="menu-price">¥680</span>
+          <span class="menu-stamp">Quiet</span>
+        </div>
+      </div>
+
+      <div class="menu-item featured">
+        <div class="menu-corner-glyph">注</div>
+        <p class="menu-num">— 05</p>
+        <h3 class="menu-name">POUR<br>OVER</h3>
+        <p class="menu-name-jp">ハンドドリップ</p>
+        <p class="menu-desc">Brewed to order. 12-minute ritual. Ask about today's origin before you order.</p>
+        <div class="menu-footer">
+          <span class="menu-price">¥820</span>
+          <span class="menu-stamp">Ritual</span>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-corner-glyph">黒</div>
+        <p class="menu-num">— 06</p>
+        <h3 class="menu-name">BETON<br>DRIP</h3>
+        <p class="menu-name-jp">ベトンドリップ</p>
+        <p class="menu-desc">Our house blend. Dark, dense, structural. The one that started it all.</p>
+        <div class="menu-footer">
+          <span class="menu-price">¥550</span>
+          <span class="menu-stamp">House</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about reveal" id="about">
+    <div class="about-left">
+      <div class="section-title" style="opacity:0.4; letter-spacing:0.2em; font-family: var(--font-body); font-size:11px; text-transform:uppercase;">About / について</div>
+      <h2 class="about-headline">
+        NO<br><em>NOISE.</em><br>JUST<br>COFFEE.
+      </h2>
+      <p class="about-body">
+        喫茶 BETON opened in a decommissioned parking structure in 2019. We stripped everything back — the walls, the music, the small talk — and kept only what matters: sourcing, ratio, temperature, time.<br><br>
+        We import directly from farms in Ethiopia, Colombia, and Kagoshima. Every batch is small. Every cup is intentional.
+      </p>
+      <div class="about-tags">
+        <span class="tag">Direct Trade</span>
+        <span class="tag">Specialty</span>
+        <span class="tag red">No Music</span>
+        <span class="tag">Dog Friendly</span>
+        <span class="tag">Cash Only</span>
+      </div>
+    </div>
+
+    <div class="about-right">
+      <div class="about-stat-row">
+        <div class="about-stat">
+          <div class="stat-num">06<span>+</span></div>
+          <div class="stat-label">Origins on rotation</div>
+        </div>
+        <div class="about-stat">
+          <div class="stat-num">19<span>h</span></div>
+          <div class="stat-label">Cold brew steep time</div>
+        </div>
+        <div class="about-stat">
+          <div class="stat-num">93<span>°</span></div>
+          <div class="stat-label">Brew temp (always)</div>
+        </div>
+        <div class="about-stat">
+          <div class="stat-num">0<span>.</span></div>
+          <div class="stat-label">Background music tracks</div>
+        </div>
+      </div>
+
+      <p class="about-manifesto">
+        "A cafe should feel like <strong>architecture</strong> — purposeful, considered, and <strong>without ornament</strong>."
+      </p>
+    </div>
+  </section>
+
+  <!-- LOCATION & HOURS -->
+  <section class="location reveal" id="visit">
+    <div class="location-map">
+      <!-- Brutalist SVG grid pattern -->
+      <svg class="map-art" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#F2EDE3" stroke-width="0.5"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#grid)"/>
+        <rect x="120" y="60" width="160" height="80" fill="none" stroke="#F2EDE3" stroke-width="1.5"/>
+        <rect x="320" y="100" width="120" height="120" fill="none" stroke="#F2EDE3" stroke-width="1"/>
+        <rect x="60" y="200" width="200" height="120" fill="none" stroke="#F2EDE3" stroke-width="1"/>
+        <rect x="300" y="260" width="200" height="80" fill="none" stroke="#F2EDE3" stroke-width="1.5"/>
+        <line x1="200" y1="0" x2="200" y2="400" stroke="#F2EDE3" stroke-width="0.5" opacity="0.5"/>
+        <line x1="400" y1="0" x2="400" y2="400" stroke="#F2EDE3" stroke-width="0.5" opacity="0.5"/>
+        <line x1="0" y1="160" x2="600" y2="160" stroke="#F2EDE3" stroke-width="0.5" opacity="0.5"/>
+      </svg>
+
+      <div class="map-pin">
+        <div class="pin-dot"></div>
+        <div class="pin-label">喫茶 BETON</div>
+        <div class="pin-jp">Shibuya-ku · Tokyo</div>
+      </div>
+    </div>
+
+    <div class="location-info">
+      <div class="section-title" style="opacity:0.4; letter-spacing:0.2em; font-family: var(--font-body); font-size:11px; text-transform:uppercase;">Find Us / 場所</div>
+
+      <div class="info-block">
+        <p class="info-label">Address</p>
+        <p class="info-value">3-14-12 Minami-Aoyama<br>Minato-ku, Tokyo 107-0062</p>
+      </div>
+
+      <div class="info-block">
+        <p class="info-label">Hours / 営業時間</p>
+        <div class="hours-grid">
+          <div class="hours-row">
+            <div class="hours-day">Mon – Fri</div>
+            <div class="hours-time">08:00 – 20:00</div>
+          </div>
+          <div class="hours-row">
+            <div class="hours-day">Saturday</div>
+            <div class="hours-time">09:00 – 21:00</div>
+          </div>
+          <div class="hours-row">
+            <div class="hours-day">Sunday</div>
+            <div class="hours-time closed">Closed / 定休日</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-block">
+        <p class="info-label">Contact</p>
+        <p class="info-value" style="font-size: clamp(14px,1.8vw,20px);">hello@kissatenbeton.jp</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-cell">
+      <div class="footer-logo">喫茶<br><span>BETON</span></div>
+      <p class="footer-tagline">Coffee as structure. Raw and honest since 2019.</p>
+    </div>
+    <div class="footer-cell">
+      <p class="footer-heading">Navigate</p>
+      <ul class="footer-links">
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#visit">Visit</a></li>
+      </ul>
+    </div>
+    <div class="footer-cell">
+      <p class="footer-heading">Follow</p>
+      <ul class="footer-links">
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">X / Twitter</a></li>
+        <li><a href="#">Press Kit</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <div class="footer-copy">
+    <p>© 2025 喫茶 BETON. All rights reserved.</p>
+    <p>Tokyo · コーヒーと建築</p>
+  </div>
+
+  <!-- JS: Scroll Reveal -->
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(
+      entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+      { threshold: 0.08 }
+    );
+    reveals.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
